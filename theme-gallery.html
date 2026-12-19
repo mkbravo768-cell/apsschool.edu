@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Five professional school website theme previews for PakSoft Educators Web Provider.">
+<title>School Website Design Gallery | PakSoft Educators</title>
+<style>
+:root{font-family:Inter,system-ui,Arial,sans-serif;color:#17243a;background:#f3f6fb}
+*{box-sizing:border-box}body{margin:0}.wrap{width:min(1180px,94%);margin:auto}
+header{background:#071a36;color:white;padding:28px 0}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:20px}.brand small{display:block;color:#a9c5ed;font-size:11px;letter-spacing:2px}
+h1{font-size:clamp(30px,5vw,48px);margin:30px 0 8px}.lead{color:#d4e2f5;max-width:700px;margin:0}
+main{padding:34px 0 60px}.intro{margin-bottom:24px}.intro p{color:#62718a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:white;border:1px solid #dce4ef;border-radius:18px;overflow:hidden;box-shadow:0 12px 32px #10294a0d}
+.preview{height:205px;padding:15px;display:flex;align-items:center;justify-content:center}
+.mock{width:100%;height:100%;border-radius:11px;overflow:hidden;box-shadow:0 8px 22px #0002;background:white}
+.mockbar{height:30px;padding:8px 12px;font-size:10px;font-weight:800;display:flex;justify-content:space-between}
+.mockhero{height:130px;padding:20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.mockhero b{font-size:18px;line-height:1.1}.mockhero span{font-size:9px;max-width:210px}
+.mockbtn{width:85px;padding:6px;border-radius:5px;font-size:8px;font-weight:800;text-align:center}
+.mocktiles{display:flex;gap:7px;padding:8px}.mocktiles i{height:22px;flex:1;border-radius:4px;display:block}
+.details{padding:18px}.details h2{font-size:18px;margin:0 0 6px}.details p{color:#66758b;font-size:13px;min-height:40px;margin:0 0 14px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:9px;padding:10px 13px;font-weight:750;cursor:pointer}.choose{background:#0755c9;color:#fff}.previewbtn{background:#edf2f8;color:#24364f}
+.note{margin-top:26px;padding:18px;border:1px solid #d8e4f3;background:#fff;border-radius:14px;color:#53647b;font-size:14px}
+footer{background:#071a36;color:#c8d8ed;padding:24px 0;font-size:13px}
+dialog{border:0;border-radius:16px;max-width:650px;width:calc(100% - 28px);padding:0;box-shadow:0 24px 80px #0005}dialog::backdrop{background:#06152ccc}
+.modalhead{padding:18px 22px;background:#071a36;color:white}.modalbody{padding:20px}.modalbody label{display:block;font-weight:700;margin:12px 0 5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}.modalfoot{display:flex;justify-content:flex-end;gap:10px;padding:0 20px 20px}
+@media(max-width:520px){.preview{height:180px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="top"><div class="brand">PakSoft Educators<small>WEB PROVIDER · THEME GALLERY</small></div><a href="provider.html" style="color:white">Provider Home</a></div><h1>Choose your school's website look</h1><p class="lead">Five responsive design directions. Each school can preview the styles and request its preferred design.</p></div></header>
+<main class="wrap"><div class="intro"><h2>Professional school website templates</h2><p>These are visual previews. Final activation is linked to the school's approved account and website settings.</p></div>
+<div class="grid" id="gallery"></div>
+<div class="note"><b>Data safety:</b> Changing a theme changes only the website's appearance. Student, teacher, homework, attendance, fee and other school records remain in the same school database. Paid redesigns require provider approval and verified payment before activation.</div>
+</main>
+<dialog id="requestDialog"><div class="modalhead"><b id="dialogTitle">Request this design</b></div><form id="requestForm"><div class="modalbody"><p id="dialogCopy">Choose a design for your school.</p><label for="schoolName">School name</label><input id="schoolName" required maxlength="120" placeholder="Your registered school name"><label for="schoolEmail">School admin email</label><input id="schoolEmail" type="email" required maxlength="254" placeholder="Registered email"><label for="requestKind">Request type</label><select id="requestKind"><option value="initial">First-time design selection</option><option value="redesign">Change an existing design (paid service)</option></select><p style="font-size:12px;color:#68778d">This preview does not submit a live request. Sign in to your school dashboard when the provider portal is connected.</p></div><div class="modalfoot"><button type="button" class="btn previewbtn" id="closeDialog">Close</button><button type="submit" class="btn choose">Copy request details</button></div></form></dialog>
+<footer><div class="wrap">PakSoft Educators Web Provider · School website theme previews</div></footer>
+<script>
+const themes=[
+{key:'modern-blue',name:'Modern Blue & White',desc:'Clean, confident and professional with clear academic navigation.',bg:'#eaf2ff',nav:'#123d78',accent:'#1766c2',ink:'#102b50',muted:'#516784',hero:'Knowledge. Character. Future.',sub:'A modern learning environment for every child.'},
+{key:'green-education',name:'Green Education',desc:'Fresh green tones and nature-inspired styling for a welcoming school identity.',bg:'#e8f5ed',nav:'#145b3a',accent:'#238451',ink:'#103d2a',muted:'#527463',hero:'Growing minds every day.',sub:'Learning, discovery and a greener tomorrow.'},
+{key:'navy-gold',name:'Premium Navy & Gold',desc:'An elegant premium appearance with strong contrast and refined details.',bg:'#f4f0e5',nav:'#111d36',accent:'#c49a42',ink:'#111d36',muted:'#6f6859',hero:'Excellence with purpose.',sub:'A tradition of learning and achievement.'},
+{key:'kids-friendly',name:'Kids Friendly',desc:'Bright, friendly and playful design for early-years and primary schools.',bg:'#fff2e8',nav:'#47308c',accent:'#ff8b4a',ink:'#35266c',muted:'#786d8c',hero:'Big dreams start here!',sub:'A happy place to learn, play and grow.'},
+{key:'classic-professional',name:'Classic Professional',desc:'A calm, minimal layout with timeless typography and spacious sections.',bg:'#f1f3f5',nav:'#29394d',accent:'#4e6b87',ink:'#26374a',muted:'#687889',hero:'A foundation for lifelong learning.',sub:'Strong values. Focused teaching. Better futures.'}
+];
+const gallery=document.getElementById('gallery');let selected=null;
+themes.forEach(t=>{const card=document.createElement('article');card.className='card';card.innerHTML='<div class="preview" style="background:'+t.bg+'"><div class="mock"><div class="mockbar" style="background:'+t.nav+';color:white"><span>YOUR SCHOOL</span><span>HOME　 ABOUT　 CONTACT</span></div><div class="mockhero" style="background:linear-gradient(115deg,'+t.bg+',white);color:'+t.ink+'"><b>'+t.hero+'</b><span style="color:'+t.muted+'">'+t.sub+'</span><div class="mockbtn" style="background:'+t.accent+';color:white">EXPLORE SCHOOL</div></div><div class="mocktiles"><i style="background:'+t.accent+'"></i><i style="background:'+t.bg+'"></i><i style="background:'+t.nav+'"></i></div></div></div><div class="details"><h2>'+t.name+'</h2><p>'+t.desc+'</p><div class="actions"><button class="btn previewbtn" data-preview="'+t.key+'">Preview</button><button class="btn choose" data-choose="'+t.key+'">Choose design</button></div></div>';gallery.appendChild(card)});
+const dialog=document.getElementById('requestDialog');
+function openRequest(key){selected=themes.find(t=>t.key===key);document.getElementById('dialogTitle').textContent=selected.name;document.getElementById('dialogCopy').textContent='Selected design: '+selected.name+'.';dialog.showModal()}
+gallery.addEventListener('click',e=>{const p=e.target.closest('[data-preview]');const c=e.target.closest('[data-choose]');if(p||c)openRequest((p||c).dataset.preview||(p||c).dataset.choose)});
+document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();const text='PakSoft Educators theme request\nSchool: '+document.getElementById('schoolName').value+'\nAdmin email: '+document.getElementById('schoolEmail').value+'\nTheme: '+selected.name+' ('+selected.key+')\nRequest: '+document.getElementById('requestKind').selectedOptions[0].text;const area=document.createElement('textarea');area.value=text;document.body.appendChild(area);area.select();try{document.execCommand('copy');alert('Request details copied. Live submission will be available after secure school login is connected.')}catch(err){alert(text)}area.remove();dialog.close()});
+</script></body></html>
