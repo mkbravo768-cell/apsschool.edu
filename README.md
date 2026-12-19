@@ -10,6 +10,8 @@
 ## Tenant-isolated backend foundation
 - `supabase/migrations/001_school_social.sql`: initial tenant-isolated schema and Row Level Security policies for schools, school-admin/teacher memberships, posts, comments, likes and private school photo storage. Parent/student login roles are intentionally excluded; homework is designed for public read-only access.
 - `supabase/migrations/002_provider_subscriptions.sql`: provider-side school applications, owner-managed subscriptions, editable monthly/yearly prices, APS lifetime-free policy defaults and owner audit-log foundation. Public applications do not automatically create school accounts.
+- `supabase/migrations/003_homework_and_academics.sql`: school classes, subjects, teacher-to-class/subject assignments, and homework. Public visitors can read published homework without parent/student accounts; teachers can write only for assigned classes and subjects.
+- `supabase/migrations/004_rls_helper_grants.sql`: allows anonymous public pages to safely evaluate the Row Level Security helper functions used by public read policies.
 - Apply this migration only to a fresh/test Supabase project first, then verify policies with separate school accounts before any live student data is used.
 - Supabase Auth users must be created before membership rows. Platform administrator records must be provisioned securely by a trusted server/operator; never let an ordinary browser user insert themselves into `platform_admins`.
 - School images are private and must be served with authenticated access or short-lived signed URLs. Do not make the bucket public.
@@ -19,7 +21,7 @@ The website pages remain static previews. The posts page uses browser localStora
 
 ## Production SaaS work required before selling subscriptions
 1. Create and configure a Supabase project; keep the service-role key server-side only.
-2. Apply the SQL migration and test tenant isolation using at least two separate schools and roles.
+2. Apply migrations `001` through `004` in order on a fresh/test Supabase project and test tenant isolation using at least two separate schools and roles.
 3. Build secure sign-in, invitation/onboarding and password reset for platform owner, school admin and teachers only. Parents/students do not get accounts; their homework view is public and read-only.
 4. Add server-side validation, rate limits, audit logs, backups, restore and data export.
 5. Add owner-approved school onboarding, slugs/subdomains/custom domains, branding and academic setup. Verify APS Oghi's existing tenant before marking it lifetime-free; never duplicate or overwrite its existing website/data.
@@ -32,4 +34,10 @@ The website pages remain static previews. The posts page uses browser localStora
 
 ## Safety
 These static pages are learning/demo tools, not a production student information system. Never put administrator passwords or API secrets in browser JavaScript. Avoid publishing identifiable student information or photos without appropriate school/guardian permission.
-\n## Business model and tenant rules\n- Provider brand: PakSoft Educators Web. The provider owner dashboard is separate from every school dashboard.\n- Default list prices: PKR 1,000 monthly and PKR 12,000 yearly; owner-editable. Existing approved subscription amounts remain historical records.\n- APS Oghi is the provider's own school tenant and is intended to remain lifetime-free and separate from paying schools. Its existing website and data must be backed up and verified before any migration or tenant linking.\n- No parent/student accounts. Teachers and school admins have accounts; homework is publicly viewable by school/class/subject without login.\n- The SQL files are not yet deployed or security-tested. Do not collect real student data or sell subscriptions until the backend, auth, RLS policies, backups, restore and tenant-isolation tests are complete.\n
+
+## Business model and tenant rules
+- Provider brand: PakSoft Educators Web. The provider owner dashboard is separate from every school dashboard.
+- Default list prices: PKR 1,000 monthly and PKR 12,000 yearly; owner-editable. Existing approved subscription amounts remain historical records.
+- APS Oghi is the provider's own school tenant and is intended to remain lifetime-free and separate from paying schools. Its existing website and data must be backed up and verified before any migration or tenant linking.
+- No parent/student accounts. Teachers and school admins have accounts; homework is publicly viewable by school/class/subject without login.
+- The SQL files are not yet deployed or security-tested. Do not collect real student data or sell subscriptions until the backend, auth, RLS policies, backups, restore and tenant-isolation tests are complete.
