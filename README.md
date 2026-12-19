@@ -8,7 +8,8 @@
 - `posts.html`: school posts/photo feed preview with create, edit, delete, likes and comments.
 
 ## Tenant-isolated backend foundation
-- `supabase/migrations/001_school_social.sql`: initial Supabase schema and Row Level Security policies for schools, memberships, platform administrators, posts, comments, likes and private school photo storage.
+- `supabase/migrations/001_school_social.sql`: initial tenant-isolated schema and Row Level Security policies for schools, school-admin/teacher memberships, posts, comments, likes and private school photo storage. Parent/student login roles are intentionally excluded; homework is designed for public read-only access.
+- `supabase/migrations/002_provider_subscriptions.sql`: provider-side school applications, owner-managed subscriptions, editable monthly/yearly prices, APS lifetime-free policy defaults and owner audit-log foundation. Public applications do not automatically create school accounts.
 - Apply this migration only to a fresh/test Supabase project first, then verify policies with separate school accounts before any live student data is used.
 - Supabase Auth users must be created before membership rows. Platform administrator records must be provisioned securely by a trusted server/operator; never let an ordinary browser user insert themselves into `platform_admins`.
 - School images are private and must be served with authenticated access or short-lived signed URLs. Do not make the bucket public.
@@ -19,15 +20,16 @@ The website pages remain static previews. The posts page uses browser localStora
 ## Production SaaS work required before selling subscriptions
 1. Create and configure a Supabase project; keep the service-role key server-side only.
 2. Apply the SQL migration and test tenant isolation using at least two separate schools and roles.
-3. Build secure sign-in, invitation/onboarding, password reset and role-based dashboards for platform owner, school admin, teacher, parent and student.
+3. Build secure sign-in, invitation/onboarding and password reset for platform owner, school admin and teachers only. Parents/students do not get accounts; their homework view is public and read-only.
 4. Add server-side validation, rate limits, audit logs, backups, restore and data export.
-5. Add school onboarding, slugs/subdomains/custom domains, branding and academic setup.
+5. Add owner-approved school onboarding, slugs/subdomains/custom domains, branding and academic setup. Verify APS Oghi's existing tenant before marking it lifetime-free; never duplicate or overwrite its existing website/data.
 6. Connect shared homework, announcements, assignments, submissions and parent/student views.
 7. Connect the school post/photo feed; add moderation, reporting, comment controls, rate-limited likes and guardian consent.
 8. Add subscription plans, invoices and payment verification; integrate providers only with approved merchant access.
-9. Add privacy notice, data retention/deletion, child-safety controls and security testing.
+9. Add privacy notice, data retention/deletion, child-safety controls and security testing. Add tested automatic backups and restore drills before production use.
 10. Add full sentence translation through a vetted translation API or self-hosted model, with machine-translation labels and teacher review.
 11. Automated tests, mobile/browser testing, deployment and monitoring.
 
 ## Safety
 These static pages are learning/demo tools, not a production student information system. Never put administrator passwords or API secrets in browser JavaScript. Avoid publishing identifiable student information or photos without appropriate school/guardian permission.
+\n## Business model and tenant rules\n- Provider brand: PakSoft Educators Web. The provider owner dashboard is separate from every school dashboard.\n- Default list prices: PKR 1,000 monthly and PKR 12,000 yearly; owner-editable. Existing approved subscription amounts remain historical records.\n- APS Oghi is the provider's own school tenant and is intended to remain lifetime-free and separate from paying schools. Its existing website and data must be backed up and verified before any migration or tenant linking.\n- No parent/student accounts. Teachers and school admins have accounts; homework is publicly viewable by school/class/subject without login.\n- The SQL files are not yet deployed or security-tested. Do not collect real student data or sell subscriptions until the backend, auth, RLS policies, backups, restore and tenant-isolation tests are complete.\n
