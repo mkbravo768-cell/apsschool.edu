@@ -1,136 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>School Homework Portal</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123f78"><title>APS Oghi | Homework Portal</title>
 <style>
-body{font-family:Arial;background:#f4f6f8;margin:0;padding:15px}
-header{text-align:center;margin-bottom:15px}
-header img{height:80px}
-h1,h2{text-align:center}
-.box{background:#fff;padding:15px;margin:15px auto;max-width:900px;border-radius:8px;box-shadow:0 0 10px #ccc}
-select,input,textarea,button{width:100%;padding:8px;margin:6px 0}
-button{background:#2b7cff;color:#fff;border:none;border-radius:5px;cursor:pointer}
-button.delete{background:#d9534f;margin-top:5px}
-.hw{border-bottom:1px solid #ddd;padding:8px}
-.small{font-size:13px;color:#555}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#f3f6fb;color:#1d2939;line-height:1.5}
+header{text-align:center;margin:12px auto 20px}header img{width:76px;height:76px;object-fit:contain}h1,h2{color:#123f78}.box{background:#fff;padding:20px;margin:16px auto;max-width:850px;border-radius:14px;border:1px solid #e5eaf2;box-shadow:0 5px 18px #14213d0a}
+label{display:block;font-weight:700;margin-top:10px}select,input,textarea,button{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:8px;font:inherit}button,.btn{background:#123f78;color:#fff;border:0;cursor:pointer;font-weight:700}button:hover,.btn:hover{background:#0a2850}.btn{display:inline-block;text-decoration:none;padding:10px 15px;border-radius:8px}.hw{border-top:1px solid #e5eaf2;padding:14px 0;white-space:pre-wrap}.small{font-size:13px;color:#667085}.share{margin-top:8px}.status{color:#a12b2b;font-size:14px}.empty{color:#667085;padding:10px 0}
+</style></head>
 <body>
-
-
-
-<a href="index.html"><button>Back</button></a>
-
-
-
-
-
-
-
-
-
-
-<header>
-<img src="apsLogo.png" alt="">
-<h1>🏫 APS.Edu Oghi</h1>
-<p>Homework Portal (Playgroup to Class 10)</p>
-</header>
-
-<!-- Teacher Post Homework -->
-<div class="box">
-<h2>👩‍🏫 Teacher Post Homework</h2>
-<select id="tClass">
-<option>Playgroup</option><option>Nursery</option><option>KG</option>
-<option>Class 1</option><option>Class 2</option><option>Class 3</option>
-<option>Class 4</option><option>Class 5</option><option>Class 6</option>
-<option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
-</select>
-<input type="text" id="tName" placeholder="Teacher Name (No Login Required)">
-<input type="text" id="subject" placeholder="Subject">
-<textarea id="hwText" placeholder="Write Homework"></textarea>
-<button onclick="postHW()">Post Homework</button>
-</div>
-
-<!-- Student View -->
-<div class="box">
-<h2>🎒 Student Homework View</h2>
-<select id="sClass" onchange="showHW()">
-<option>Playgroup</option><option>Nursery</option><option>KG</option>
-<option>Class 1</option><option>Class 2</option><option>Class 3</option>
-<option>Class 4</option><option>Class 5</option><option>Class 6</option>
-<option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option>
-</select>
-<div id="hwList"></div>
-</div>
-
-<!-- Admin Login -->
-<div class="box">
-<h2>🔐 Admin Login (Only to Remove Homework)</h2>
-<input type="password" id="adminPass" placeholder="Admin Password">
-<button onclick="login()">Login</button>
-</div>
-
+<a class="btn" href="index.html">← Back to APS Oghi</a>
+<header><img src="apsLogo.png" alt="APS Oghi logo"><h1>APS Oghi Homework Portal</h1><p>Play Group to Class 10</p></header>
+<div class="box"><h2>Teacher: Post Homework</h2><p class="status">Note: This static version saves homework only in this browser/device. It is not yet shared with other teachers or students.</p>
+<label for="tClass">Class</label><select id="tClass"></select>
+<label for="tName">Teacher Name</label><input id="tName" maxlength="80" placeholder="Enter teacher name">
+<label for="subject">Subject</label><input id="subject" maxlength="80" placeholder="Enter subject">
+<label for="hwText">Homework</label><textarea id="hwText" rows="4" maxlength="2000" placeholder="Write homework details"></textarea>
+<button id="postBtn" type="button">Post Homework</button><p id="postStatus" role="status"></p></div>
+<div class="box"><h2>Student: View Homework</h2><label for="sClass">Select Class</label><select id="sClass"></select><div id="hwList" aria-live="polite"></div></div>
 <script>
-const ADMIN_PASSWORD = "school123"; // change admin password here
-let admin = false;
-
-function load(){return JSON.parse(localStorage.getItem('homework')||'[]');}
-function save(d){localStorage.setItem('homework',JSON.stringify(d));}
-
-function postHW(){
-let d=load();
-let now=new Date();
-d.push({
-cls:tClass.value,
-teacher:tName.value,
-sub:subject.value,
-text:hwText.value,
-date:now.toDateString()
-});
-save(d);
-alert('Homework Posted Successfully');
-hwText.value='';
-showHW();
-}
-
-function showHW(){
-let d=load();
-let out='';
-d.forEach((h,i)=>{
-if(h.cls===sClass.value){
-out+=`<div class='hw'><b>${h.sub}</b><br>${h.text}<div class='small'>👩‍🏫 ${h.teacher} | 📅 ${h.date}</div>`;
-if(h.cls===sClass.value){
-out+=`<div class='hw'><b>${h.sub}</b><br>${h.text}<div class='small'>👩‍🏫 ${h.teacher} | 📅 ${h.date}</div>
-<button onclick="shareWA('${h.cls}','${h.sub}','${h.text}','${h.teacher}','${h.date}')">📤 Share on WhatsApp</button>`;
-if(admin) out+=`<button class='delete' onclick='del(${i})'>Remove</button>`;
-out+='</div>';
-}
-}}
-);
-hwList.innerHTML=out||'No Homework Available';
-}
-
-function del(i){let d=load();d.splice(i,1);save(d);showHW();}
-
-function shareWA(cls,sub,text,teacher,date){
-let msg=`🏫 Homework Update
-Class: ${cls}
-Subject: ${sub}
-Homework: ${text}
-Teacher: ${teacher}
-Date: ${date}`;
-let url='https://wa.me/?text='+encodeURIComponent(msg);
-window.open(url,'_blank');
-}
-
-function login(){
-if(adminPass.value===ADMIN_PASSWORD){admin=true;alert('Admin Login Successful');showHW();}
-else alert('Wrong Password');
-}
-
-showHW();
-</script>
-
-</body>
-</html>
+const classes=['Playgroup','Nursery','KG',...Array.from({length:10},(_,i)=>'Class '+(i+1))];
+for(const id of ['tClass','sClass']){const el=document.getElementById(id);classes.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;el.appendChild(o);});}
+const $=id=>document.getElementById(id);
+function load(){try{const v=JSON.parse(localStorage.getItem('homework')||'[]');return Array.isArray(v)?v:[];}catch{return [];}}
+function save(items){try{localStorage.setItem('homework',JSON.stringify(items));return true;}catch{return false;}}
+function render(){const list=$('hwList');list.replaceChildren();const entries=load().filter(h=>h.cls===$('sClass').value).reverse();if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='No homework available for this class.';list.appendChild(p);return;}
+entries.forEach(h=>{const card=document.createElement('article');card.className='hw';const title=document.createElement('strong');title.textContent=h.sub||'Homework';const content=document.createElement('p');content.textContent=h.text||'';const meta=document.createElement('div');meta.className='small';meta.textContent='Teacher: '+(h.teacher||'Not provided')+' | '+(h.date||'');const share=document.createElement('button');share.className='share';share.type='button';share.textContent='Share on WhatsApp';share.addEventListener('click',()=>{const msg='APS Oghi Homework\nClass: '+h.cls+'\nSubject: '+h.sub+'\nHomework: '+h.text+'\nTeacher: '+h.teacher+'\nDate: '+h.date;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});card.append(title,content,meta,share);list.appendChild(card);});}
+$('postBtn').addEventListener('click',()=>{const teacher=$('tName').value.trim(),sub=$('subject').value.trim(),text=$('hwText').value.trim();if(!teacher||!sub||!text){$('postStatus').textContent='Please enter teacher name, subject and homework.';return;}const data=load();data.push({cls:$('tClass').value,teacher,sub,text,date:new Date().toLocaleDateString()});if(!save(data)){$('postStatus').textContent='Could not save. Browser storage may be full.';return;}$('postStatus').textContent='Saved in this browser. It is not yet published to a shared school database.';$('hwText').value='';render();});
+$('sClass').addEventListener('change',render);render();
+</script></body></html>
