@@ -16,7 +16,7 @@ create table if not exists public.schools (
 create table if not exists public.school_memberships (
   school_id uuid not null references public.schools(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
-  role text not null check (role in ('school_admin','teacher','parent','student')),
+  role text not null check (role in ('school_admin','teacher')),
   active boolean not null default true,
   created_at timestamptz not null default now(),
   primary key (school_id,user_id)
@@ -32,6 +32,7 @@ create table if not exists public.school_posts (
   school_id uuid not null references public.schools(id) on delete cascade,
   author_id uuid not null references auth.users(id) on delete restrict,
   body text not null check (char_length(trim(body)) between 1 and 5000),
+  constraint school_posts_id_school_id_unique unique (id,school_id),
   image_path text,
   status text not null default 'published' check (status in ('draft','published','hidden')),
   created_at timestamptz not null default now(),
@@ -125,6 +126,19 @@ create policy "platform admins manage memberships" on public.school_memberships
 for all to authenticated
 using (public.is_platform_admin())
 with check (public.is_platform_admin());
+
+-- A school admin may manage teacher memberships only within their own school.
+-- School-admin membership creation and role elevation remain server/platform-admin only.
+create policy "school admins manage teacher memberships" on public.school_memberships
+for all to authenticated
+using (
+  public.has_school_role(school_id,array['school_admin'])
+  and role = 'teacher'
+)
+with check (
+  public.has_school_role(school_id,array['school_admin'])
+  and role = 'teacher'
+);
 
 create policy "platform admins view themselves" on public.platform_admins
 for select to authenticated using (user_id = auth.uid());
