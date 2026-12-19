@@ -1,10 +1,11 @@
-# APS Oghi / PakSoft School Platform
+# PakSoft Educators Web Provider / APS Oghi
 
 ## Pages
-- `index.html`: APS Oghi public school website.
+- `provider.html`: PakSoft Educators Web Provider public landing page (separate from APS Oghi).
+- `index.html`: APS Oghi public school website; intentionally preserved as the existing school homepage.
 - `homework.html`: browser-local homework portal.
 - `learning.html`: free static learning activities: small English/Urdu word list, vocabulary, addition quiz and general knowledge.
-- `schools.html`: PakSoft School Platform information and WhatsApp enquiry preview.
+- `schools.html`: earlier PakSoft School Platform information and WhatsApp enquiry preview.
 - `posts.html`: school posts/photo feed preview with create, edit, delete, likes and comments.
 
 ## Tenant-isolated backend foundation
@@ -41,3 +42,7 @@ These static pages are learning/demo tools, not a production student information
 - APS Oghi is the provider's own school tenant and is intended to remain lifetime-free and separate from paying schools. Its existing website and data must be backed up and verified before any migration or tenant linking.
 - No parent/student accounts. Teachers and school admins have accounts; homework is publicly viewable by school/class/subject without login.
 - The SQL files are not yet deployed or security-tested. Do not collect real student data or sell subscriptions until the backend, auth, RLS policies, backups, restore and tenant-isolation tests are complete.
+
+
+## Provider homepage routing note
+`provider.html` is the new provider landing page. The existing `index.html` remains APS Oghi so its current school address and content are not overwritten. Before changing the public root URL to the provider homepage, configure a separate APS Oghi address (such as a school subdomain or its existing custom domain) and verify that its website and assets work there. Do not redirect or migrate APS Oghi until its address, backup and deployment have been verified. The provider registration and sign-in sections are informational placeholders until secure authentication and owner approval workflows are implemented.
